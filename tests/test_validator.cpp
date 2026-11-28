@@ -34,6 +34,6 @@ int main() {
     CHECK(!Validator::birthDate("10.13.2000").has_value());
     CHECK(!Validator::birthDate("01.01.2999").has_value());  // futur
 
-    std::cout << (fails ? "Des tests ont échoué\n" : "Tous les tests passent\n");
+    std::cout << (fails ? "Some tests failed\n" : "All tests passed\n");
     return fails;
 }

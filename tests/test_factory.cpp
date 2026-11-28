@@ -69,6 +69,6 @@ int main(int argc, char** argv) {
         std::cout << "EXCEPTION: " << e.what() << "\n";
         return 2;
     }
-    std::cout << (fails ? "Des tests ont échoué\n" : "Tous les tests passent\n");
+    std::cout << (fails ? "Some tests failed\n" : "All tests passed\n");
     return fails;
 }

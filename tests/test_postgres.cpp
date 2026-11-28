@@ -79,6 +79,6 @@ int main(int argc, char** argv) {
         CHECK(false);
     } catch (const std::exception&) { /* attendu */ }
 
-    std::cout << (fails ? "Des tests ont échoué\n" : "Tous les tests passent\n");
+    std::cout << (fails ? "Some tests failed\n" : "All tests passed\n");
     return fails;
 }

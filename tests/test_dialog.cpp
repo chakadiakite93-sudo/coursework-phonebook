@@ -135,6 +135,6 @@ int main(int argc, char** argv) {
         d.grab().save(argv[1]);
     }
 
-    std::cout << (fails ? "Des tests ont échoué\n" : "Tous les tests passent\n");
+    std::cout << (fails ? "Some tests failed\n" : "All tests passed\n");
     return fails;
 }

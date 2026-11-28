@@ -78,6 +78,6 @@ int main() {
     CHECK(!pb.remove(1));
     CHECK(pb.sorted(Field::FirstName).size() == 2);
 
-    std::cout << (fails ? "Des tests ont échoué\n" : "Tous les tests passent\n");
+    std::cout << (fails ? "Some tests failed\n" : "All tests passed\n");
     return fails;
 }
