@@ -1,3 +1,6 @@
 test_validator
 test_storage
 test_phonebook
+phonebook
+contacts.csv
+build/

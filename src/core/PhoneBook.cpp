@@ -67,30 +67,30 @@ bool PhoneBook::validate(const ContactForm& f, Contact& out, std::vector<std::st
 
     // --- champs obligatoires ---
     if (auto v = Validator::name(f.firstName)) out.firstName = *v;
-    else errors.push_back("Prénom invalide ou vide");
+    else errors.push_back("Имя неверное или пустое");
 
     if (auto v = Validator::name(f.lastName)) out.lastName = *v;
-    else errors.push_back("Nom invalide ou vide");
+    else errors.push_back("Фамилия неверная или пустая");
 
     if (auto v = Validator::email(f.email)) out.email = *v;
-    else errors.push_back("Email invalide ou vide");
+    else errors.push_back("Email неверный или пустой");
 
     if (f.phones.empty()) {
-        errors.push_back("Au moins un numéro de téléphone est obligatoire");
+        errors.push_back("Нужен хотя бы один номер телефона");
     }
     for (const auto& p : f.phones) {
         if (auto v = Validator::phone(p.second)) out.phones.push_back({p.first, *v});
-        else errors.push_back("Numéro invalide : " + p.second);
+        else errors.push_back("Неверный номер: " + p.second);
     }
 
     // --- champs facultatifs : validés seulement s'ils sont remplis ---
     if (!f.patronymic.empty() && f.patronymic.find_first_not_of(" \t") != std::string::npos) {
         if (auto v = Validator::name(f.patronymic)) out.patronymic = *v;
-        else errors.push_back("Patronyme invalide");
+        else errors.push_back("Отчество неверное");
     }
     if (!f.birthDate.empty() && f.birthDate.find_first_not_of(" \t") != std::string::npos) {
         if (auto v = Validator::birthDate(f.birthDate)) out.birthDate = *v;
-        else errors.push_back("Date de naissance invalide (format JJ.MM.AAAA, dans le passé)");
+        else errors.push_back("Неверная дата рождения (формат ДД.ММ.ГГГГ, дата должна быть в прошлом)");
     }
 
     // Adresse : pas de règle imposée, on enlève juste les espaces inutiles
@@ -118,7 +118,7 @@ Result PhoneBook::update(int id, const ContactForm& form) {
     if (!validate(form, c, r.errors)) return r;
     c.id = id;
     if (!storage_.update(c)) {
-        r.errors.push_back("Contact introuvable");
+        r.errors.push_back("Контакт не найден");
         return r;
     }
     r.id = id;
