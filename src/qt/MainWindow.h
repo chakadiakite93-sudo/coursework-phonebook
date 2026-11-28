@@ -28,6 +28,8 @@ public:
 
 private slots:
     void resetSearch();
+    void addContact();
+    void editSelected();
     void deleteSelected();
 
 private:

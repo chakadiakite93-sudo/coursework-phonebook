@@ -10,6 +10,7 @@
 #include <QStatusBar>
 #include <QTableView>
 #include <QVBoxLayout>
+#include "ContactDialog.h"
 #include "ContactTableModel.h"
 
 MainWindow::MainWindow(PhoneBook& book, QWidget* parent)
@@ -60,9 +61,16 @@ MainWindow::MainWindow(PhoneBook& book, QWidget* parent)
     searchLayout->addWidget(resetButton);
 
     // ---- кнопки действий ----
+    auto* addButton = new QPushButton("Добавить", this);
+    auto* editButton = new QPushButton("Изменить", this);
     auto* deleteButton = new QPushButton("Удалить", this);
+    connect(addButton, &QPushButton::clicked, this, &MainWindow::addContact);
+    connect(editButton, &QPushButton::clicked, this, &MainWindow::editSelected);
     connect(deleteButton, &QPushButton::clicked, this, &MainWindow::deleteSelected);
+    connect(table_, &QTableView::doubleClicked, this, [this]() { editSelected(); });
     auto* buttons = new QHBoxLayout;
+    buttons->addWidget(addButton);
+    buttons->addWidget(editButton);
     buttons->addStretch();
     buttons->addWidget(deleteButton);
 
@@ -103,6 +111,24 @@ void MainWindow::resetSearch() {
         entry.second->blockSignals(false);
     }
     refresh();
+}
+
+void MainWindow::addContact() {
+    ContactDialog dialog([this](const ContactForm& f) { return book_.add(f); }, nullptr, this);
+    if (dialog.exec() == QDialog::Accepted) refresh();
+}
+
+void MainWindow::editSelected() {
+    const QModelIndexList rows = table_->selectionModel()->selectedRows();
+    if (rows.isEmpty()) {
+        QMessageBox::information(this, "Изменение", "Выберите контакт в таблице.");
+        return;
+    }
+    const Contact contact = model_->contactAt(proxy_->mapToSource(rows.first()).row());  // копия
+    ContactDialog dialog(
+        [this, id = contact.id](const ContactForm& f) { return book_.update(id, f); },
+        &contact, this);
+    if (dialog.exec() == QDialog::Accepted) refresh();
 }
 
 void MainWindow::deleteSelected() {
