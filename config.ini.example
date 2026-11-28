@@ -1,0 +1,16 @@
+; Копия этого файла с именем config.ini выбирает, где хранятся контакты.
+; type = file      -> текстовый файл (CSV)
+; type = postgres  -> база данных PostgreSQL
+
+[storage]
+type = file
+
+[file]
+path = contacts.csv
+
+[postgres]
+host = localhost
+port = 5432
+database = phonebook
+user = phonebook
+password = phonebook

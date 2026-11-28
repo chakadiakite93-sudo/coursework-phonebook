@@ -1,6 +1,12 @@
 test_validator
 test_storage
 test_phonebook
+test_postgres
+test_factory
+test_gui
 phonebook
+phonebook_cfg
+phonebook_gui
 contacts.csv
+config.ini
 build/
