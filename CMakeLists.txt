@@ -29,7 +29,7 @@ if(Qt6_FOUND)
     add_library(phonebook_qt ${QT_SOURCES})
     target_link_libraries(phonebook_qt PUBLIC phonebook_lib Qt6::Core Qt6::Sql Qt6::Widgets)
 
-    foreach(t test_postgres test_factory test_gui)
+    foreach(t test_postgres test_factory test_gui test_dialog)
         add_executable(${t} tests/${t}.cpp)
         target_link_libraries(${t} phonebook_qt)
     endforeach()
