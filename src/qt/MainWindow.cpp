@@ -142,9 +142,14 @@ void MainWindow::deleteSelected() {
     const int id = c.id;
     const QString name = QString::fromUtf8((c.lastName + " " + c.firstName).c_str());
 
-    const auto answer = QMessageBox::question(
-        this, "Удаление", QString("Удалить контакт «%1»?").arg(name));
-    if (answer != QMessageBox::Yes) return;
+    // Кнопки на русском: «Да» / «Нет» (стандартные Yes / No были бы на английском)
+    QMessageBox box(QMessageBox::Question, "Удаление",
+                    QString("Удалить контакт «%1»?").arg(name), QMessageBox::NoButton, this);
+    QPushButton* yesButton = box.addButton("Да", QMessageBox::YesRole);
+    QPushButton* noButton = box.addButton("Нет", QMessageBox::NoRole);
+    box.setDefaultButton(noButton);
+    box.exec();
+    if (box.clickedButton() != yesButton) return;
 
     if (!book_.remove(id))
         QMessageBox::warning(this, "Удаление", "Контакт не найден.");
